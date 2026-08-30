@@ -17,8 +17,7 @@
 9. [自定义崩溃类型说明](#九自定义崩溃类型说明)
 10. [静态 Qt 编译](#十静态-qt-编译)
 11. [分发部署](#十一分发部署)
-12. [CrashTest 崩溃测试](#十二crashtest-崩溃测试)
-13. [常见问题](#十三常见问题)
+12. [常见问题](#十二常见问题)
 
 ---
 
@@ -430,31 +429,7 @@ endif()
 
 ---
 
-## 十二、CrashTest 崩溃测试
-
-内置隐藏崩溃测试，用于验证 CrashTracker。
-
-### 触发
-
-状态栏版本标签 Ctrl+字母 + 鼠标长按 10 秒。
-
-| 组合键 | 类型 |
-|--------|------|
-| Ctrl+N + 点击 | nullptr (ACCESS_VIOLATION) |
-| Ctrl+S + 点击 | stack (STACK_OVERFLOW) |
-| Ctrl+D + 点击 | div0 (INT_DIVIDE_BY_ZERO) |
-| Ctrl+T + 点击 | throw (CPP_EXCEPTION) |
-| Ctrl+B + 点击 | bkpt (BREAKPOINT) |
-| Ctrl+I + 点击 | illegal (ILLEGAL_INSTRUCTION) |
-| Ctrl+F + 点击 | heap (HEAP_CORRUPTION) |
-| Ctrl+U + 点击 | purecall |
-| Ctrl+G + 点击 | guard (GUARD_PAGE) |
-
-CLI: `MyApp.exe --crash-test`
-
----
-
-## 十三、常见问题
+## 十二、常见问题
 
 **Q: 崩溃时没有生成 dump？**
 检查 `InstallCrashHandler()` 是否在 `main()` 最前调用，以及 EXE 目录写入权限。

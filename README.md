@@ -56,7 +56,7 @@ CrashTracker.exe --watch-pid=<pid> --watch-dir=<dir>   # 进程死亡后抓最�
 ## 文档
 
 - `docs/CrashTracker.md` — 完整指南（接入、API、CLI、GUI、部署、报告目录结构）
-- `docs/CrashTest.md` — 崩溃测试说明
+- `docs/usage.md` — 使用文档（快速开始 / 公共 API / 典型用法 / 注意事项）
 - `STATIC_QT_BUILD_GUIDE.md` — 静态链接构建（单文件 EXE）
 
 ## 许可证
