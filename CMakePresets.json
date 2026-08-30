@@ -1,0 +1,41 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "msvc",
+            "displayName": "VS2022 MSVC + Qt6 (dynamic)",
+            "description": "动态链接 Qt，需要 Qt6 DLL 运行时",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_PREFIX_PATH": "H:/Qt/6.11.1/msvc2022_64"
+            }
+        },
+        {
+            "name": "msvc-static",
+            "displayName": "VS2022 MSVC + Qt6 (static)",
+            "description": "静态链接 Qt，单文件 EXE，无需 Qt DLL",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build_static",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_PREFIX_PATH": "H:/Qt-static/6.11.1/msvc2022_64",
+                "CMAKE_TOOLCHAIN_FILE": "H:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "VCPKG_TARGET_TRIPLET": "x64-windows-static"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "msvc-release",
+            "configurePreset": "msvc",
+            "configuration": "Release"
+        },
+        {
+            "name": "msvc-static-release",
+            "configurePreset": "msvc-static",
+            "configuration": "Release"
+        }
+    ]
+}
