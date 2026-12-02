@@ -8,6 +8,7 @@
 #include <QCoreApplication>
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <algorithm>
 #include <cstdio>
 
@@ -107,7 +108,7 @@ static int cliShowEntry(const ReportEntry& e)
     {
         std::string meta = e.metaPath.toStdString();
         if (!meta.empty() && QFileInfo::exists(QString::fromStdString(meta))) {
-            std::ifstream mf(meta);
+            std::ifstream mf(std::filesystem::u8path(meta));
             if (mf.is_open()) {
                 std::string line;
                 bool inCrtMsg = false;

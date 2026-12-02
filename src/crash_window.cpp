@@ -4,6 +4,7 @@
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QFileDialog>
+#include <filesystem>
 #include <QApplication>
 #include <QFont>
 #include <QScrollArea>
@@ -137,7 +138,7 @@ bool CrashWindow::loadTraceFile(const std::string& path)
     info_.exceptionCode = "N/A";
     info_.exceptionAddress = 0;
 
-    std::ifstream tf(path);
+    std::ifstream tf(std::filesystem::u8path(path));
     if (!tf.is_open()) {
         titleLabel_->setText("无法打开 Trace 文件");
         reportText_->setPlainText("Could not open: " + QString::fromStdString(path));
@@ -252,7 +253,7 @@ bool CrashWindow::parseMinidump(const std::string& path)
     size_t dmpDot = metaFile.rfind(".dmp");
     if (dmpDot != std::string::npos) {
         metaFile = metaFile.substr(0, dmpDot) + ".meta";
-        std::ifstream mf(metaFile);
+        std::ifstream mf(std::filesystem::u8path(metaFile));
         if (mf.is_open()) {
             std::getline(mf, info_.crashingModule);
             std::string line;
@@ -346,7 +347,7 @@ bool CrashWindow::parseMinidump(const std::string& path)
     size_t dmpPos = traceFile.rfind(".dmp");
     if (dmpPos != std::string::npos)
         traceFile = traceFile.substr(0, dmpPos) + ".trace";
-    std::ifstream tf(traceFile);
+    std::ifstream tf(std::filesystem::u8path(traceFile));
     if (tf.is_open()) {
         std::string line;
         while (std::getline(tf, line)) {
