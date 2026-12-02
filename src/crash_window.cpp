@@ -186,7 +186,7 @@ static std::string readModuleName(MINIDUMP_MODULE& m, const void* view)
 bool CrashWindow::parseMinidump(const std::string& path)
 {
 #ifdef _WIN32
-    HANDLE hFile = CreateFileA(path.c_str(), GENERIC_READ, FILE_SHARE_READ,
+    HANDLE hFile = CreateFileW(std::filesystem::u8path(path).c_str(), GENERIC_READ, FILE_SHARE_READ,
         nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) return false;
 
